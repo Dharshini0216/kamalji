@@ -1,0 +1,178 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6ec,#ffe9f7,#ffd1dc);
+}
+
+/* Main Container */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    height:80vh;
+    background:white;
+    border-radius:30px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+/* Left */
+
+.left{
+    width:45%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    padding:30px;
+    background:#fff5fb;
+}
+
+.left h1{
+    color:#ff3f8e;
+    font-size:40px;
+}
+
+.left p{
+    color:#555;
+    font-size:20px;
+}
+
+.left input{
+    width:80%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:50px;
+    background:#ffe1ef;
+    font-size:18px;
+    text-align:center;
+}
+
+.left button{
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d94;
+    color:white;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+.left button:hover{
+    transform:scale(1.08);
+    background:#ff1f73;
+}
+
+/* Right */
+
+.right{
+    width:55%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.portrait{
+    position:relative;
+}
+
+.portrait img:first-child{
+    width:320px;
+    height:450px;
+    object-fit:cover;
+    border:10px solid white;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+}
+
+/* Dolls */
+
+.doll{
+    width:90px;
+    position:absolute;
+    animation:float 3s infinite ease-in-out;
+}
+
+.doll1{
+    top:-20px;
+    left:-70px;
+}
+
+.doll2{
+    bottom:40px;
+    right:-70px;
+}
+
+.doll3{
+    top:180px;
+    right:-90px;
+}
+
+/* Floating Animation */
+
+@keyframes float{
+
+0%{
+transform:translateY(0px);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0px);
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.container{
+flex-direction:column;
+height:auto;
+margin:20px;
+}
+
+.left,
+.right{
+width:100%;
+padding:20px;
+}
+
+.portrait img:first-child{
+width:240px;
+height:340px;
+}
+
+.doll{
+width:60px;
+}
+
+.left h1{
+font-size:28px;
+}
+
+.left input{
+width:100%;
+}
+
+}

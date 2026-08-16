@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Celebration</title>
+
+<link rel="stylesheet" href="cake.css">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="clock" id="clock"></div>
+
+<h1 class="title">🎉 Happy Birthday My Love 🎉</h1>
+
+<div class="cake">
+<div class="plate"></div>
+
+<div class="layer layer-bottom"></div>
+<div class="layer layer-middle"></div>
+<div class="layer layer-top"></div>
+
+<div class="icing"></div>
+
+<div class="candles">
+<div class="candle"><span class="flame"></span></div>
+<div class="candle"><span class="flame"></span></div>
+<div class="candle"><span class="flame"></span></div>
+</div>
+</div>
+
+<div id="balloons"></div>
+
+<div id="fireworks"></div>
+
+<p class="msg">
+May all your dreams come true ❤️
+</p>
+
+<script>
+function updateClock(){
+const d=new Date();
+document.getElementById("clock").innerHTML=d.toLocaleString();
+}
+setInterval(updateClock,1000);
+updateClock();
+
+const balloons=document.getElementById("balloons");
+
+for(let i=0;i<20;i++){
+let b=document.createElement("div");
+b.className="balloon";
+b.style.left=Math.random()*100+"vw";
+b.style.animationDuration=(8+Math.random()*5)+"s";
+b.style.background=`hsl(${Math.random()*360},90%,60%)`;
+balloons.appendChild(b);
+}
+
+const fireworks=document.getElementById("fireworks");
+
+setTimeout(()=>{
+for(let i=0;i<35;i++){
+let f=document.createElement("div");
+f.className="fire";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*80+"vh";
+f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+fireworks.appendChild(f);
+}
+},3000);
+</script>
+
+<script>
+function blowCandle() {
+
+    // Hide candle flames
+    document.querySelectorAll(".flame").forEach(f => {
+        f.style.display = "none";
+    });
+
+    // Play music
+    document.getElementById("birthdayMusic").play();
+
+    // Hide button
+    document.getElementById("blowBtn").style.display = "none";
+
+    // Start fireworks
+    startFireworks();
+
+    // Show birthday message
+    setTimeout(() => {
+        alert("🎉 Happy Birthday My Love,na eppium una santhosama pathukure,yen life liye kedacha oru best gift nee thaa i always love youu babbbyy ❤️");
+    },1000);
+}
+
+function startFireworks(){
+    const fireworks=document.getElementById("fireworks");
+
+    for(let i=0;i<60;i++){
+
+        let f=document.createElement("div");
+
+        f.className="fire";
+
+        f.style.left=Math.random()*100+"vw";
+
+        f.style.top=Math.random()*80+"vh";
+
+        f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+        fireworks.appendChild(f);
+    }
+}
+</script>
+
+<audio id="birthdayMusic">
+    <source src="music/love4.mp3" type="audio/mpeg">
+</audio>
+
+<button id="blowBtn" onclick="blowCandle()">
+🕯️ Blow Candle
+</button>
+
+<button class="back-btn" onclick="window.location.href='gifts.html'">⬅ Back</button>
+
+</body>
+</html>

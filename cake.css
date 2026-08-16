@@ -1,0 +1,203 @@
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(#ff8fc4,#ffd6ec);
+font-family:Candara;
+text-align:center;
+}
+
+.clock{
+margin-top:20px;
+font-size:22px;
+color:white;
+font-weight:bold;
+font-family: 'Candara';
+}
+
+.title{
+color:rgb(104, 3, 52);
+margin-top:20px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px white;}
+to{text-shadow:0 0 30px yellow;}
+}
+
+.cake{
+position:relative;
+width:220px;
+height:260px;
+margin:50px auto;
+}
+
+.plate{
+position:absolute;
+bottom:0;
+width:240px;
+height:20px;
+background:#ddd;
+border-radius:50%;
+left:-10px;
+}
+
+.layer{
+position:absolute;
+left:20px;
+width:180px;
+border-radius:10px;
+}
+
+.layer-bottom{
+height:70px;
+bottom:20px;
+background:#ff7b7b;
+}
+
+.layer-middle{
+height:60px;
+bottom:90px;
+background:#ff9dbb;
+left:30px;
+width:160px;
+}
+
+.layer-top{
+height:50px;
+bottom:150px;
+background:#ffc0cb;
+left:40px;
+width:140px;
+}
+
+.icing{
+position:absolute;
+bottom:190px;
+left:40px;
+width:140px;
+height:20px;
+background:white;
+border-radius:20px;
+}
+
+.candles{
+position:absolute;
+bottom:210px;
+left:65px;
+display:flex;
+gap:20px;
+}
+
+.candle{
+width:10px;
+height:40px;
+background:white;
+position:relative;
+}
+
+.flame{
+position:absolute;
+top:-12px;
+left:-2px;
+width:14px;
+height:14px;
+background:gold;
+border-radius:50%;
+animation:flicker .4s infinite alternate;
+}
+.back-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 18px;
+    background:#ff4081;
+    color:#fff;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    z-index:9999;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#ff1f6d;
+    transform:scale(1.08);
+}
+
+@keyframes flicker{
+from{transform:scale(1);}
+to{transform:scale(.7);}
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+width:45px;
+height:60px;
+border-radius:50%;
+animation:fly linear infinite;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:70px;
+background:white;
+left:22px;
+top:60px;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(-130vh);
+}
+}
+
+.fire{
+position:absolute;
+width:12px;
+height:12px;
+border-radius:50%;
+animation:boom 1.2s forwards;
+}
+
+@keyframes boom{
+0%{
+transform:scale(0);
+opacity:1;
+}
+100%{
+transform:scale(10);
+opacity:0;
+}
+}
+
+.msg{
+font-size:28px;
+color:rgb(235, 23, 139);
+font-weight:bold;
+font-family: 'Bahnschrift Light',cursive;
+animation:glow 2s infinite alternate;
+}
+#blowBtn{
+position:fixed;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+padding:15px 30px;
+font-size:18px;
+background:#ff4081;
+color:white;
+border:none;
+border-radius:40px;
+cursor:pointer;
+box-shadow:0 0 20px pink;
+}

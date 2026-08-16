@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+<style>
+#musicBtn {
+    position: absolute;
+
+    /* Move it below the photo */
+    top: 75%;
+    left: 70%;
+
+    transform: translateX(-50%);
+
+    z-index: 9999;
+
+    padding: 10px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+
+    background: rgba(230, 99, 149, 0.9);
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s ease;
+}
+
+#musicBtn:hover {
+    transform: translateX(-50%) scale(1.05);
+    background: rgba(196, 55, 106, 0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+    <!-- Left Side -->
+    <div class="left">
+
+        <h1>❤️ Secret Surprise ❤️</h1>
+
+        <p>Enter the Secret Password</p>
+
+        <input
+        type="password"
+        id="password"
+        placeholder="Enter Password">
+         <p>Hint: na unaku yaru?</p>
+
+
+        <button onclick="checkPassword()">
+            Unlock Surprise
+        </button>
+       
+    </div>
+
+
+    <!-- Right Side -->
+    <div class="right">
+
+        <div class="portrait">
+
+            <img src="asset/coverimg.jpg">
+
+            <img src="asset/img3.jpg" class="doll doll1">
+
+            <img src="asset/img2.jpg" class="doll doll2">
+
+            <img src="asset/img12.jpg" class="doll doll3">
+
+        </div>
+
+    </div>
+
+</div>
+<audio id="bgMusic" loop>
+    <source src="music/vm.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Button -->
+<button id="musicBtn" onclick="toggleMusic()">▶ Play Music</button>
+
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+// Restore previous state
+if (localStorage.getItem("musicPlaying") === "true") {
+    music.play().catch(() => {});
+    btn.innerHTML = "⏸ Pause Music";
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        btn.innerHTML = "⏸ Pause Music";
+        localStorage.setItem("musicPlaying", "true");
+    } else {
+        music.pause();
+        btn.innerHTML = "▶ Play Music";
+        localStorage.setItem("musicPlaying", "false");
+    }
+}
+
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>

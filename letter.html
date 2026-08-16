@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+
+    <link rel="stylesheet" href="letter.css">
+</head>
+<body>
+
+    <h1 class="title">💌 A Letter Just For You 💌</h1>
+
+    <!-- Envelope -->
+    <div class="envelope-container">
+
+        <div class="envelope" id="envelope">
+
+            <!-- Back -->
+            <div class="back"></div>
+
+            <!-- Letter -->
+            <div class="letter"></div>
+
+            <!-- Front -->
+            <div class="front"></div>
+
+            <!-- Flap -->
+            <div class="flap"></div>
+
+            <!-- Seal -->
+            <div class="seal" onclick="openLetter()">❤️</div>
+
+        </div>
+
+    </div>
+
+    <!-- Letter Popup -->
+    <div class="popup" id="popup">
+
+        <div class="letter-card">
+
+            <button class="close-btn" onclick="closeLetter()">✖</button>
+
+            <h2>💖 Happy Birthday My Love 💖</h2>
+
+            <p class="subtitle">
+                A Letter Written Straight From My Heart ❤️
+            </p>
+
+            <div class="message">
+
+                <p>
+                    🌹 My Dearest Love,
+                </p>
+
+                <p>
+                    Happy Birthday to the most wonderful person in my life.
+                    Every moment with you becomes my favourite memory.
+                </p>
+
+                <p>
+                    Thank you for loving me,
+                    supporting me,
+                    making me smile,
+                    and always standing beside me.
+                </p>
+
+                <p>
+                    You are my happiness,
+                    my peace,
+                    my best friend,
+                    and my forever.
+                </p>
+
+                <blockquote>
+                    ❤️ You are my today,
+                    my tomorrow,
+                    and every beautiful moment in between. ❤️
+                </blockquote>
+
+            </div>
+
+            <h3>📸 Our Beautiful Memories</h3>
+
+            <div class="gallery">
+
+                <img src="images/pic1.jpg" alt="Memory 1">
+
+                <img src="images/pic15.jpg" alt="Memory 2">
+
+                <img src="images/pic23.jpg" alt="Memory 3">
+
+                <img src="images/pic25.jpeg" alt="Memory 4">
+
+            </div>
+
+            <h3>🎵 Unakaga oru Song </h3>
+
+            <div class="music-buttons">
+
+                <button onclick="playMusic()">▶ Play Music</button>
+
+                <button onclick="pauseMusic()">⏸ Pause Music</button>
+
+            </div>
+
+            <audio id="bgMusic" loop>
+
+                <source src="music/love5.mp3" type="audio/mpeg">
+
+            </audio>
+
+            <div class="ending">
+
+                ❤️ I Love You Forever ❤️
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="camera-box">
+
+    <img src="asset/camera.gif" 
+         id="cameraIcon"
+         class="camera-icon"
+         onclick="openCamera()">
+
+    <video id="cameraView" autoplay></video>
+
+    <button id="captureBtn" onclick="capturePhoto()">
+        📸 Capture
+    </button>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="polaroid" id="photoFrame">
+
+    <div class="sticker">
+        ❤️
+    </div>
+
+    <img id="capturedImage" src="">
+
+    <p>Our New Memory ❤️</p>
+
+</div>
+
+</div>
+    
+    <button class="back-btn" onclick="window.location.href='gifts.html'">⬅ Back</button>
+    <button class="next-btn" onclick="window.location.href='blast.html'">   Next ➡</button>
+
+
+    <script src="letter.js"></script>
+
+</body>
+</html>

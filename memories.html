@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+
+<style>
+    .music-controls{
+display:flex;
+justify-content:center;
+gap:15px;
+margin:20px 0;
+}
+
+.music-controls button{
+position:static;
+transform:none;
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4081;
+color:white;
+font-size:17px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.music-controls button:hover{
+background:#ff1f68;
+}
+
+.back-btn{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.back-btn:hover{
+background:#ff1f68;
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6ec,#fff5f8,#ffe0ec);
+overflow:hidden;
+}
+
+/* Heading */
+
+h1{
+text-align:center;
+padding:20px;
+color:#ff2d75;
+font-size:35px;
+text-shadow:2px 2px 8px pink;
+}
+
+/* Slider */
+
+.slider{
+display:flex;
+overflow:hidden;
+width:100%;
+margin-top:20px;
+}
+
+.track{
+display:flex;
+animation:slide 30s linear infinite;
+}
+
+/* Memory Card */
+
+.memory-card{
+
+    width:260px;
+    height:380px;
+    margin:15px;
+    border-radius:25px;
+    object-fit:cover;
+
+    background:white;
+
+    box-shadow:
+    0 20px 35px rgba(255,64,129,0.35),
+    inset 0 0 20px rgba(255,255,255,0.8);
+
+    border:8px solid white;
+
+    cursor:pointer;
+
+    transition:0.5s;
+
+    position:relative;
+
+}
+
+
+/* Back Shadow Layer */
+
+.memory-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:#ff80ab;
+
+    border-radius:25px;
+
+    top:12px;
+    left:12px;
+
+    z-index:-1;
+
+    filter:blur(8px);
+
+    opacity:.6;
+
+}
+
+
+/* Hover Effect */
+
+.memory-card:hover{
+
+    transform:
+    translateY(-15px)
+    rotate(3deg)
+    scale(1.05);
+
+
+    box-shadow:
+    0 30px 50px rgba(255,64,129,.5);
+
+}
+
+
+
+@keyframes slide{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-50%);
+}
+
+}
+
+/* Floating Hearts */
+
+.heart{
+
+position:absolute;
+font-size:25px;
+color:#ff4f93;
+animation:float 10s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+
+}
+
+/* Button */
+
+button{
+
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+
+}
+
+button:hover{
+
+background:#ff1f68;
+
+}
+.card{
+position:relative;
+}
+
+
+.heart-overlay{
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+font-size:70px;
+
+filter:
+drop-shadow(0 10px 15px pink);
+
+animation:
+heartbeat 1.5s infinite;
+
+}
+
+
+@keyframes heartbeat{
+
+0%{
+transform:translate(-50%,-50%) scale(1);
+}
+
+50%{
+transform:translate(-50%,-50%) scale(1.2);
+}
+
+100%{
+transform:translate(-50%,-50%) scale(1);
+}
+
+}
+/* LIGHTBOX */
+
+.lightbox{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.92);
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+}
+
+.lightbox img{
+
+    max-width:80%;
+    max-height:75%;
+    border-radius:20px;
+    box-shadow:0 0 30px white;
+
+    animation:zoom .4s;
+
+}
+
+@keyframes zoom{
+
+from{
+transform:scale(.6);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+.memory-card{
+
+    background:
+    linear-gradient(
+    135deg,
+    #fff,
+    #ffe0ec
+    );
+
+}
+
+#caption{
+
+    color:white;
+    margin-top:20px;
+    font-size:24px;
+    text-align:center;
+    max-width:80%;
+
+}
+
+.close,
+.prev,
+.next{
+
+    position:absolute;
+    color:white;
+    font-size:50px;
+    cursor:pointer;
+    user-select:none;
+
+}
+
+.close{
+
+    top:20px;
+    right:35px;
+
+}
+
+.prev{
+
+    left:40px;
+    top:50%;
+    transform:translateY(-50%);
+
+}
+
+.next{
+
+    right:40px;
+    top:50%;
+    transform:translateY(-50%);
+
+}
+
+.prev:hover,
+.next:hover,
+.close:hover{
+
+    color:#ff4f93;
+
+}
+
+</style>
+
+</head>
+
+<body>
+    
+<h1>❤️ Our Beautiful Memories ❤️</h1>
+
+
+
+<!-- Background Music -->
+
+<audio id="bgMusic" loop>
+    <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-controls">
+    <button onclick="playMusic()">▶ Play Music</button>
+    <button onclick="pauseMusic()">⏸ Pause Music</button>
+</div>
+
+<div class="slider">
+
+<div class="track">
+ <img src="asset/card1.jpg"
+     class="memory-card"
+     data-photo="images/pic21.jpg"
+     data-caption="The day we first met ❤️">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card2.jpg" 
+class="memory-card"
+     data-photo="images/pic17.jpg"
+     data-caption="Our happiest smile together 😊">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card3.jpg" 
+class="memory-card"
+     data-photo="images/pic19.jpg"
+     data-caption="A beautiful memory we'll never forget 💖">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card4.jpg" 
+class="memory-card"
+     data-photo="images/pic20.jpg"
+     data-caption="Every picture tells our love story 💕">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card5.jpg"  
+class="memory-card"
+     data-photo="images/pic21.jpg"
+     data-caption="One more unforgettable moment ❤️">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card6.jpg" 
+class="memory-card"
+     data-photo="images/pic24.jpg"
+     data-caption="The hand i never want to let go🥰">
+<div class="heart-overlay">❤️</div>
+
+
+<!-- Repeat for smooth infinite scroll -->
+
+<img src="asset/card1.jpg"
+     class="memory-card"
+     data-photo="images/pic18.jpg"
+     data-caption="The day we first met ❤️">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card2.jpg" 
+class="memory-card"
+     data-photo="images/pic17.jpg"
+     data-caption="Our happiest smile together 😊">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card3.jpg" 
+class="memory-card"
+     data-photo="images/pic19.jpg"
+     data-caption="A beautiful memory we'll never forget 💖">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card4.jpg" 
+class="memory-card"
+     data-photo="images/pic20.jpg"
+     data-caption="Every picture tells our love story 💕">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card5.jpg"  
+class="memory-card"
+     data-photo="images/pic21.jpg"
+     data-caption="One more unforgettable moment ❤️">
+     <div class="heart-overlay">❤️</div>
+
+<img src="asset/card6.jpg" 
+class="memory-card"
+     data-photo="images/pic24.jpg"
+     data-caption="Forever making memories together 🥰">
+     
+     <div class="heart-overlay">❤️</div>
+
+</div>
+
+</div>
+<div class="lightbox" id="lightbox">
+
+    <span class="close">&times;</span>
+
+    <span class="prev">&#10094;</span>
+
+    <img id="lightbox-img">
+
+    <span class="next">&#10095;</span>
+
+    <p id="caption"></p>
+
+</div>
+
+<button class="back-btn"onclick="history.back()">⬅ Back</button>
+
+<script>
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.animationDuration=(5+Math.random()*6)+"s";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+heart.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+}
+const music=document.getElementById("bgMusic");
+
+function playMusic(){
+    music.play();
+}
+
+function pauseMusic(){
+    music.pause();
+}
+const gallery=document.querySelectorAll(".memory-card");
+
+const lightbox=document.getElementById("lightbox");
+
+const big=document.getElementById("lightbox-img");
+
+const caption=document.getElementById("caption");
+
+let current=0;
+
+
+gallery.forEach((img,index)=>{
+
+    img.onclick=function(){
+
+        current=index;
+
+        showImage();
+
+    };
+
+});
+
+
+function showImage(){
+
+    big.src = gallery[current].dataset.photo;
+
+    caption.innerHTML = gallery[current].dataset.caption;
+
+    lightbox.style.display="flex";
+
+}
+
+
+document.querySelector(".close").onclick=function(){
+
+    lightbox.style.display="none";
+
+};
+
+
+document.querySelector(".next").onclick=function(){
+
+    current++;
+
+    if(current>=gallery.length){
+
+        current=0;
+
+    }
+
+    showImage();
+
+};
+
+
+document.querySelector(".prev").onclick=function(){
+
+    current--;
+
+    if(current<0){
+
+        current=gallery.length-1;
+
+    }
+
+    showImage();
+
+};
+
+
+lightbox.onclick=function(e){
+
+    if(e.target===lightbox){
+
+        lightbox.style.display="none";
+
+    }
+
+};
+</script>
+
+</body>
+</html>
